@@ -6,7 +6,8 @@ Annotation to define an entity. Every resource class should have one of these an
 @Siren4JEntity(entityClass = {"course"}, uri = "/courses/{courseid}", 
 links = { &#064;Siren4JLink(rel = "reviews", href="/courseReviews/course/{courseid}") }, 
 actions = { @Siren4JAction( name = "addReview", method = Method.POST, href = "/courseReviews/course/{courseid}",
-fields = { @Siren4JActionField(name = "userid", type = "text", required = true ), @Siren4JActionField(
+fields = { @Siren4JActionField(name = "userid", type = "text", required = true ), 
+@Siren4JActionField(
 name = "body", type = "text", required = true, maxLength = 250) } ) } ) 
 ```
 
@@ -67,7 +68,8 @@ Annotation that defines an action to be added to the entity. This annotation is 
 @Siren4JAction( name = "addReview", 
 title = "Add a Review", method = Method.POST, href = "/courseReviews/course/{courseid}", type = "application/json",
 condition = @Siren4JCondition(name = "somefield", logic=Is.TRUE), 
-fields = { @Siren4JActionField(name = "userid", type = "text", required = true ), @Siren4JActionField(name = "body", 
+fields = { @Siren4JActionField(name = "userid", type = "text", required = true ), 
+@Siren4JActionField(name = "body", 
 type = "text", required = true, maxLength = 250) } )
 ```
 

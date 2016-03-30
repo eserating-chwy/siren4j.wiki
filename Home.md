@@ -25,7 +25,7 @@ EXAMPLE BUILDER:
        .build();
 ``` 
 
-See: https://code.google.com/p/siren4j/wiki/FluentBuilderAPI
+See: https://github.com/eserating/siren4j/wiki/Fluent-Builder-API
 
 There is also a resource API that simplifies entity creation and management using reflection and annotations.
 

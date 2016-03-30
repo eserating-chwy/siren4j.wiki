@@ -4,7 +4,7 @@ This is a java library to help with the creation and use of
 Hypermedia entities as specified by the Siren hypermedia specification. See https://github.com/kevinswiber/siren for more detail on the specification.
 
 It contains classes to that represent the Siren components (Entity, Link, Action, Field).
-See: https://code.google.com/p/siren4j/wiki/Siren4JComponents
+See: https://github.com/eserating/siren4j/wiki/Siren4J-Components
 
 These can be easily built with a fluent builder API.
 ```java

@@ -104,7 +104,7 @@ AND WILL RESULT IN SIREN JSON THAT LOOKS LIKE THIS:
 ```    
 
 
-See: https://code.google.com/p/siren4j/wiki/Siren4JResourceAPI
+See: https://github.com/eserating/siren4j/wiki/Siren4J-Resource-API
 
 [http://wiki.siren4j.googlecode.com/hg/javadoc/index.html JavaDoc]
 

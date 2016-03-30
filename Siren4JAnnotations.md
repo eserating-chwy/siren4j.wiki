@@ -2,7 +2,7 @@
 
 Annotation to define an entity. Every resource class should have one of these annotations to define the name and self uri. Adding links and actions here is convenient but optional as they can also be added dynamically at runtime.
 
-```
+```java
 @Siren4JEntity(entityClass = {"course"}, uri = "/courses/{courseid}", 
 links = { &#064;Siren4JLink(rel = "reviews", 
 href="/courseReviews/course/{courseid}") }, 
@@ -29,7 +29,7 @@ Target: Type
 
 Annotation to define a sub-entity. Typically used on a resource collection field, but can also be on a single type entity field. Values set in this annotation override values set by the entities own @Siren4JEnity annotation. 
 
-```
+```java
 @Siren4JSubEntity(rel = "authors", uri = "/authors?courseid={parent.courseid}")
 ```
 
@@ -48,7 +48,7 @@ Target: Field
 
 Annotation to for adding links to entities.
 
-```
+```java
 @Siren4JLink(rel = "user", href = "/users/{userid}")
 ```
 
@@ -67,7 +67,7 @@ Target: Annotation
 
 Annotation that defines an action to be added to the entity. This annotation is used within @Siren4JEntity or @Siren4JSubEntity. 
 
-```
+```java
 @Siren4JAction( name = "addReview", 
 title = "Add a Review", method = Method.POST, 
 href = "/courseReviews/course/{courseid}", type = "application/json",
@@ -94,7 +94,7 @@ Target: Annotation
 
 Annotation to define a field for an action.
 
-```
+```java
 @Siren4JActionField(name = "body", type = "text", required = true, maxLength = 250)
 ```
 
@@ -121,7 +121,7 @@ Target: Annotation
 
 Annotation to add options for fields.
 
-```
+```java
 condition = @Siren4JFieldOption(title = "Foo", value = "foo", optionDefault = true) 
 ```
 
@@ -138,7 +138,7 @@ Target: Annotation
 
 Annotation to for adding option data elements. This is for transporting some extra meta data that is useful for field options.
 
-```
+```java
 condition = @Siren4JOptionData(key = "someKey", value = "someValue") 
 ```
 
@@ -153,7 +153,7 @@ Target: Annotation
 
 Annotation to add meta to a field and change serialization behavior. Right now it is used to modify the property name.
 
-```
+```java
 @Siren4JProperty(name = "courseid")
 ```
 
@@ -167,7 +167,7 @@ Target: Field
 
 A flag that mark the property to not be included when serialized.
 
-```
+```java
 @Siren4JPropertyIgnore
 ```
 
@@ -177,7 +177,7 @@ Target: Method, Field
 
 Indicates property the inclusion policy.
 
-```
+```java
 @PropertyInclude(Include.NON_NULL)
 ```
 
@@ -189,7 +189,7 @@ Possible includes policies: **ALWAYS** - indicates that property is to be always
 
 Used with Siren4JAction and Siren4JLink to allow logic to include/exclude an action or link based on the value in a field or returned from a method. Only no argument methods can be called.
 
-```
+```java
 condition = @Siren4JCondition(name = "somefield", logic=Is.TRUE) 
 ```
 

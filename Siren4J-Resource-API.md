@@ -128,6 +128,22 @@ public class Review extends BaseResource {
 }
 ```
 Notice the `@Siren4JProperty` annotation, it is telling the converter to use the name 'reviewText' instead of the field name for the 'body' property.
+
+A getter type method can now be directly tagged as a Siren4JProperty without the need of having an actual property exist. This is particularly useful for calculated property values.
+
+**Example:**
+```
+@Siren4JProperty
+public void getUniqueName() {
+   // Do something to calculate name  
+   return uniqueName
+}
+```
+Will end up with a property named "uniqueName" in the "properties" or the Siren response JSON output.
+
+You can also override the name of the outputted property by specifying it in the annotation
+`@Siren4JProperty('differentPropertyName')`
+
 ##Collection Sub Entity
 Now we will revist the `Video` class and add 'reviews' as a new field which will be a collection of `Review` objects.
 ```java

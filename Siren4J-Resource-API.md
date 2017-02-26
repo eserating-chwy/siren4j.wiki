@@ -129,6 +129,7 @@ public class Review extends BaseResource {
 ```
 Notice the `@Siren4JProperty` annotation, it is telling the converter to use the name 'reviewText' instead of the field name for the 'body' property.
 
+**New as of 2.0.0**
 A getter type method can now be directly tagged as a Siren4JProperty without the need of having an actual property exist. This is particularly useful for calculated property values.
 
 **Example:**

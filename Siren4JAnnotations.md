@@ -85,8 +85,12 @@ type = "text", required = true, maxLength = 250) } )
 | method | no | Method for the action Method, defaults to Method.GET |
 | actionClass | no | Array of string to classify the action. |
 | title | no | Display title for the action. |
-| fields | no | One or more @Siren4JActionField annotation |
+| fields | no | One or more @Siren4JActionField annotation representing form fields|
+| urlParams | no | One or more @Siren4JActionField annotation representing urlParams |
+| headers | no | One or more @Siren4JActionField annotation representing headers |
 | condition | no | A condition must evaluate to true for the action to be rendered. |
+| metadata | no | One or more Siren4JMetaData annotation |
+
 
 Target: Annotation
 
@@ -110,10 +114,11 @@ Annotation to define a field for an action.
 | min | no | Validation for minimum numerical value. Type must equal 'number' |
 | max | no | Validation for maximum numerical value. Type must equal 'number' | 
 | maxLength | no | Validation for maximum string length. |
-| step | no | The step attribute indicates the granularity that is expected (and required) of the value, by limiting the allowed values. Type must equal 'number' |
+| step | no | The step attribute indicates the granularity that is expected (and required) of the value, by limiting the allowed values. Type must equal 'number' or the string 'any'|
 | placeHolder | no | The placeholder attribute specifies a short hint that describes the expected valueof an input field (e.g. a sample value or a short description of the expected format).|
 | options | no | One or more @Siren4JFieldOption annotation |
 | optionsURL | no | URL that points to web resource that return options. |
+| metadata | no | One or more Siren4JMetaData annotation |
 
 Target: Annotation
 
@@ -151,7 +156,7 @@ Target: Annotation
 
 ## @Siren4JProperty
 
-Annotation to add meta to a field and change serialization behavior. Right now it is used to modify the property name.
+Annotation to add meta to a field and change serialization behavior. Right now it is used to modify the property name. Can also be put on a getter method that has no backing field. This will add a property to the output that has the getter method name after 'get' or the name specified in the annotation. The value will be the value returned by the getter method. Useful for calculated fields
 
 ```java
 @Siren4JProperty(name = "courseid")
@@ -161,7 +166,7 @@ Annotation to add meta to a field and change serialization behavior. Right now i
 |:-------------|:-------------|:----------------| 
 | name | no | Hint to serialization to use this name instead of the field name. |
 
-Target: Field
+Target: Field, Method
 
 ## @Siren4JPropertyIgnore
 
@@ -195,8 +200,23 @@ condition = @Siren4JCondition(name = "somefield", logic=Is.TRUE)
 
 | Property | Required | Description | 
 |:-------------|:-------------|:----------------| 
-| name | yes |Name of the field or method to be eveluated. | 
+| name | yes |Name of the field or method to be evaluated. | 
 | logic | no | The logic type see Siren4JCondition.Is, defaults to Is.TRUE | 
 | type | no | The condition type see Siren4JCondition.Type, defaults to Type.FIELD |
+
+Target: Annotation
+
+## @Siren4JMetaData
+
+Annotation to for adding meta data elements. This is for transporting some extra meta data that is useful for customizations.
+
+```java
+condition = @Siren4JMetaData(key = "someKey", value = "someValue") 
+```
+
+| Property | Required | Description | 
+|:-------------|:-------------|:----------------| 
+| key | yes | The key to be used for the property name of the data element. | 
+| value | yes | The value of the data element |
 
 Target: Annotation
